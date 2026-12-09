@@ -45,7 +45,7 @@ a.btn:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid v
 <h2 id="oname"></h2>
 <p class="sub" id="olabel"></p>
 <div id="olist"></div>
-<div class="acts"><a class="btn" href="#all">عرض كل الشهادات</a></div>
+
 <p class="note" id="note">يمكنك أيضًا الضغط مطوّلًا على أي شهادة لحفظها في الصور.</p>
 </section>
 <style>
@@ -59,7 +59,7 @@ a.btn:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid v
 .card i{display:inline-block;font-style:normal;font-size:14px;background:#1F4E5A;color:#F4E2A6;border-radius:20px;padding:0 10px;margin-inline-start:6px}
 </style>
 <section class="all" id="all-sec">
-<h2>كل الشهادات</h2>
+<h2>امسح الباركود الخاص بك لعرض شهاداتك</h2>
 <div class="grid" id="grid"></div>
 </section>
 </main>
@@ -71,7 +71,7 @@ const pad=i=>String(i+1).padStart(2,'0');
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=(i,x)=>x.f||`c/c${pad(i)}.jpg`;
-$('grid').innerHTML=DATA.map((d,i)=>`<a class="card" href="#c${pad(i)}"><img src="c/c${pad(i)}.jpg" alt="شهادة ${esc(d.n)}" loading="lazy"><b>${esc(d.n)}${d.x.length>1?`<i>${ar(d.x.length)} شهادات</i>`:''}</b><span>${esc(d.l)}</span></a>`).join('');
+$('grid').innerHTML='';
 let cur=-1,dlns=null;
 function route(){
  const m=/^#c(\d\d)$/.exec(location.hash);const i=m?+m[1]-1:-1;
