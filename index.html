@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادات الشكر والتقدير</title>
+<meta name="description" content="معرض شهادات شكر وتقدير لمنسوبي ابتدائية ومتوسطة شرى. يفتح الباركود شهادة الشخص مباشرة ويمكن تنزيلها صورة، أو تصفح كل الشهادات في شبكة. تصميم رسمي بالأخضر البترولي والذهبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, ceremonial · IDEA a framed certificate handed to its owner · PICTURE the certificate itself, large · COLOUR teal, gold, ivory · TYPE Aref Ruqaa title, Amiri text · LAYOUT one certificate per scan, gallery otherwise */
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EA,#0E2229);--card:light-dark(#FFFFFF,#163039);--ink:light-dark(#1B2A2F,#EEE7D6);--muted:light-dark(#5C6A6E,#A9B6B6);--teal:light-dark(#1F4E5A,#8FC3CC);--gold:#B8892E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Amiri,'Sakkal Majalla','Traditional Arabic',serif;overflow-x:clip}
+a.btn,button{font:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:6px 20px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);text-decoration:none}
+.pri{background:#1F4E5A!important;color:#F6E7B8!important;border-color:#1F4E5A!important;font-weight:700}
+a.btn:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(160deg,#2C6A79,#143943);color:#F4E2A6;padding:24px max(5vw,16px) 20px;border-bottom:4px solid var(--gold);text-align:center}
+.top h1{font-family:'Aref Ruqaa',Amiri,serif;font-weight:700;font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0}
+.top p{margin:4px 0 0;color:#E9DDB8;font-size:17px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,14px) 44px}
+</style>
+<header class="top">
+<h1>شهادات الشكر والتقدير</h1>
+<p>ابتدائية ومتوسطة شرى · الإدارة العامة للتعليم بمنطقة الباحة</p>
+</header>
+<main class="wrap">
+<style>
+.one{display:none;text-align:center}
+.one.on{display:block}
+.one h2{margin:0;color:var(--teal);font-size:clamp(24px,5vw,32px);line-height:1.3}
+.one .sub{margin:2px 0 14px;color:var(--muted)}
+.cert{margin:0 0 30px}.cert h3{margin:0 0 10px;color:var(--teal);font-size:21px}.cert .acts{margin-top:12px}
+.one img{width:100%;max-width:1123px;height:auto;display:block;margin:0 auto;border-radius:8px;box-shadow:0 10px 34px rgba(20,57,67,.22);background:#eee;aspect-ratio:1123/794}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.note{color:var(--muted);font-size:15px;margin-top:8px;min-height:1.5em}
+</style>
+<section class="one" id="one" aria-live="polite">
+<h2 id="oname"></h2>
+<p class="sub" id="olabel"></p>
+<div id="olist"></div>
+<div class="acts"><a class="btn" href="#all">عرض كل الشهادات</a></div>
+<p class="note" id="note">يمكنك أيضًا الضغط مطوّلًا على أي شهادة لحفظها في الصور.</p>
+</section>
+<style>
+.all{display:none}.all.on{display:block}
+.all h2{margin:0 0 14px;color:var(--teal);font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:block;background:var(--card);border-radius:12px;padding:10px;border:1px solid rgba(184,137,46,.35);text-decoration:none;color:inherit}
+.card img{width:100%;height:auto;aspect-ratio:1123/794;display:block;border-radius:6px;background:#eee}
+.card b{display:block;color:var(--teal);font-size:18px;margin-top:8px;line-height:1.3}
+.card span{font-size:15px;color:var(--muted)}
+.card i{display:inline-block;font-style:normal;font-size:14px;background:#1F4E5A;color:#F4E2A6;border-radius:20px;padding:0 10px;margin-inline-start:6px}
+</style>
+<section class="all" id="all-sec">
+<h2>كل الشهادات</h2>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+<script>
+{
+const DATA=[{"n": "أيمن حامد سعيد الغامدي", "l": "الإذاعة والنشاط الصفي", "x": [{"f": null, "t": "الإذاعة والنشاط الصفي"}, {"f": "e/nd01.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "عثمان سعيد الغامدي", "l": "نافس – الرياضيات", "x": [{"f": null, "t": "نافس – الرياضيات"}, {"f": "e/nd02.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "عبدالله عيضة الثبيتي", "l": "الرياضة والصحة", "x": [{"f": null, "t": "الرياضة والصحة"}, {"f": "e/nd03.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "صالح سالم الغامدي", "l": "النشاط الكشفي", "x": [{"f": null, "t": "النشاط الكشفي"}, {"f": "e/nd04.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "عبدالرحمن حسن الغامدي", "l": "المواطنة والحياة", "x": [{"f": null, "t": "المواطنة والحياة"}, {"f": "e/nd05.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "مسفر خالد الغامدي", "l": "ريادة النشاط", "x": [{"f": null, "t": "ريادة النشاط"}, {"f": "e/nd06.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "فواز مفرح الغامدي", "l": "الثقافة والفنون", "x": [{"f": null, "t": "الثقافة والفنون"}, {"f": "e/nd07.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "فؤاد عبدالله الغامدي", "l": "النشاط اللاصفي", "x": [{"f": null, "t": "النشاط اللاصفي"}, {"f": "e/nd08.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "مسفر أحمد الخثعمي", "l": "العلوم والتقنية", "x": [{"f": null, "t": "العلوم والتقنية"}, {"f": "e/nd09.jpg", "t": "اليوم الوطني السعودي ٩٦"}, {"f": "e/cy09.jpg", "t": "الحدث التوعوي للأمن السيبراني"}]}, {"n": "خليل علي الغامدي", "l": "التوجيه الطلابي", "x": [{"f": null, "t": "التوجيه الطلابي"}, {"f": "e/nd10.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "أحمد مقبل الخثعمي", "l": "متابعة التعاميم", "x": [{"f": null, "t": "متابعة التعاميم"}, {"f": "e/nd11.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "سلمان خلوفه العمري", "l": "الصادر والوارد", "x": [{"f": null, "t": "الصادر والوارد"}, {"f": "e/nd12.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "أحمد علي الخثعمي", "l": "المقصف المدرسي والغياب", "x": [{"f": null, "t": "المقصف المدرسي والغياب"}, {"f": "e/nd13.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "أحمد محمد صالح الحوالي", "l": "الأمن والسلامة", "x": [{"f": null, "t": "الأمن والسلامة"}, {"f": "e/nd14.jpg", "t": "اليوم الوطني السعودي ٩٦"}]}, {"n": "سعود عبدالله الحارثي", "l": "حراسة المدرسة", "x": [{"f": null, "t": "حراسة المدرسة"}]}];
+const $=id=>document.getElementById(id);
+const pad=i=>String(i+1).padStart(2,'0');
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=(i,x)=>x.f||`c/c${pad(i)}.jpg`;
+$('grid').innerHTML=DATA.map((d,i)=>`<a class="card" href="#c${pad(i)}"><img src="c/c${pad(i)}.jpg" alt="شهادة ${esc(d.n)}" loading="lazy"><b>${esc(d.n)}${d.x.length>1?`<i>${ar(d.x.length)} شهادات</i>`:''}</b><span>${esc(d.l)}</span></a>`).join('');
+let cur=-1,dlns=null;
+function route(){
+ const m=/^#c(\d\d)$/.exec(location.hash);const i=m?+m[1]-1:-1;
+ if(i>=0&&i<DATA.length){cur=i;const d=DATA[i];$('oname').textContent=d.n;
+  $('olabel').textContent=d.x.length>1?`لديك ${ar(d.x.length)} شهادات`:d.l;
+  $('olist').innerHTML=d.x.map((x,k)=>`<div class="cert">${d.x.length>1?`<h3>${esc(x.t)}</h3>`:''}<img src="${src(i,x)}" alt="شهادة ${esc(d.n)} - ${esc(x.t)}"><div class="acts"><button type="button" class="pri dl" data-k="${k}">تنزيل الشهادة</button></div></div>`).join('');
+  document.querySelectorAll('.dl').forEach(b=>{if(dlns===null&&b.dataset.hide)b.style.display='none';b.onclick=()=>save(+b.dataset.k)});
+  $('one').classList.add('on');$('all-sec').classList.remove('on');document.title='شهادة '+d.n;}
+ else{cur=-1;$('one').classList.remove('on');$('all-sec').classList.add('on');document.title='شهادات الشكر والتقدير';}
+ scrollTo(0,0);
+}
+let last=null;const check=()=>{if(location.hash!==last){last=location.hash;route()}};
+addEventListener('hashchange',check);addEventListener('popstate',check);addEventListener('pageshow',check);addEventListener('focus',check);
+document.addEventListener('visibilitychange',check);check();let n=0;const t=setInterval(()=>{check();if(++n>40)clearInterval(t)},250);setInterval(check,1500);
+
+function save(k){
+ if(cur<0)return;const d=DATA[cur],x=d.x[k];
+ const a=document.createElement('a');a.href=src(cur,x);a.download=`شهادة شكر - ${d.n} - ${x.t}.jpg`;document.body.appendChild(a);a.click();a.remove();
+ $('note').textContent='إذا ما بدأ التنزيل، اضغط مطوّلًا على الشهادة لحفظها.';
+}
+}
+</script>
+</body>
+</html>
